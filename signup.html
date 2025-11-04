@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>sign up</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .login {
+            color: azure;
+            transition: ease-in-out 0.3s;
+        }
+
+        form {
+            margin-left: 50px;
+        }
+
+        .login:hover {
+            transform: scale(1.2);
+            border-radius: 50px;
+            padding-left: 5px;
+            padding-right: 5px;
+            padding-top: 2px;
+            padding-bottom: 2px;
+            margin-left: 20px;
+            background-color: azure;
+            color: black;
+        }
+
+        .image {
+            margin-right: 10px;
+            filter: brightness(90%);
+        }
+
+        #aaa {
+            margin-left: 20px;
+        }
+
+        span.psw {
+            float: right;
+            padding-top: 16px;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+            display: none;
+        }
+
+        @media screen and (max-width: 300px) {
+            span.psw {
+                display: block;
+                float: none;
+            }
+
+            .cancelbtn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <nav class="navbar bg-dark border-bottom border-body" data-bs-theme="dark">
+            <h2 class="login">sign up</h2>
+            <a href="app.html" target="">
+                <img src="image.png" alt="avatar" width="70px" class="image">
+            </a>
+
+        </nav>
+
+        <!-- Toast notifications -->
+        <div class="toast-container">
+            <div id="successToast" class="toast align-items-center text-white bg-success" role="alert"
+                aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        تم تسجيل البيانات بنجاح!
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                        aria-label="Close"></button>
+                </div>
+            </div>
+
+            <div id="errorToast" class="toast align-items-center text-white bg-danger" role="alert"
+                aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        حدث خطأ! يرجى ملء جميع الحقول المطلوبة.
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                        aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-container container mt-4">
+            <div class="progress">
+                <div id="formProgress" class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0"
+                    aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <p class="text-center mt-2" id="progressText">0% مكتمل</p>
+        </div>
+
+        <form id="aaa" class="row g-3 needs-validation" novalidate>
+            <div class="col-md-4 position-relative">
+                <label for="validationTooltip01" class="form-label">First name</label>
+                <input type="text" class="form-control" id="validationTooltip01" value="Mark" required>
+                <div class="valid-tooltip">
+                    Looks good!
+                </div>
+            </div>
+            <div class="col-md-4 position-relative">
+                <label for="validationTooltip02" class="form-label">Last name</label>
+                <input type="text" class="form-control" id="validationTooltip02" value="Otto" required>
+                <div class="valid-tooltip">
+                    Looks good!
+                </div>
+            </div>
+            <div class="col-md-4 position-relative">
+                <label for="validationTooltipUsername" class="form-label">Username</label>
+                <div class="input-group has-validation">
+                    <span class="input-group-text" id="validationTooltipUsernamePrepend">@</span>
+                    <input type="text" class="form-control" id="validationTooltipUsername"
+                        aria-describedby="validationTooltipUsernamePrepend" required>
+                    <div class="invalid-tooltip">
+                        Please choose a unique and valid username.
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 position-relative">
+                <label for="validationTooltip03" class="form-label">City</label>
+                <input type="text" class="form-control" id="validationTooltip03" required>
+                <div class="invalid-tooltip">
+                    Please provide a valid city.
+                </div>
+            </div>
+            <div class="col-md-3 position-relative">
+                <label for="validationTooltip04" class="form-label">State</label>
+                <select class="form-select" id="validationTooltip04" required>
+                    <option selected disabled value="">Choose...</option>
+                    <option>cairo</option>
+                    <option>luxor</option>
+                    <option>asuit</option>
+                    <option>aswan</option>
+                    <option>giza</option>
+                    <option>alex</option>
+                </select>
+                <div class="invalid-tooltip">
+                    Please select a valid state.
+                </div>
+            </div>
+            <div class="col-md-3 position-relative">
+                <label for="validationTooltip05" class="form-label">Zip</label>
+                <input type="text" class="form-control" id="validationTooltip05" required>
+                <div class="invalid-tooltip">
+                    Please provide a valid zip.
+                </div>
+            </div>
+
+            <!-- Password field with toggle visibility -->
+            <div class="col-md-6 position-relative">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <input type="password" class="form-control" id="password" required>
+                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Terms and conditions -->
+            <div class="col-12">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+                    <label class="form-check-label" for="invalidCheck">
+                        Agree to terms and conditions
+                    </label>
+                    <div class="invalid-feedback">
+                        You must agree before submitting.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit" id="submitButton">Submit form</button>
+                <button type="button" class="btn btn-outline-secondary ms-2" id="resetButton">Reset form</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Bootstrap & jQuery JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
+        crossorigin="anonymous"></script>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+
+    <script>
+        $(document).ready(function () {
+            // Initialize tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+
+            // Initialize toasts
+            var successToast = new bootstrap.Toast(document.getElementById('successToast'));
+            var errorToast = new bootstrap.Toast(document.getElementById('errorToast'));
+
+            // Toggle password visibility
+            $('#togglePassword').click(function () {
+                var passwordInput = $('#password');
+                var type = passwordInput.attr('type') === 'password' ? 'text' : 'password';
+                passwordInput.attr('type', type);
+
+                // Toggle eye icon
+                $(this).find('i').toggleClass('bi-eye bi-eye-slash');
+            });
+
+            // Form validation and submission
+            $('#aaa').on('submit', function (e) {
+                e.preventDefault();
+
+                if (this.checkValidity() === false) {
+                    e.stopPropagation();
+                    errorToast.show();
+                } else {
+                    // Show progress bar
+                    $('.progress-container').show();
+
+                    // Simulate form submission process
+                    var progress = 0;
+                    var progressInterval = setInterval(function () {
+                        progress += 5;
+                        $('#formProgress').css('width', progress + '%').attr('aria-valuenow', progress);
+                        $('#progressText').text(progress + '% compelete');
+
+                        if (progress >= 100) {
+                            clearInterval(progressInterval);
+
+                            // Show success message
+                            successToast.show();
+
+                            // Reset form after 2 seconds
+                            setTimeout(function () {
+                                $('#aaa')[0].reset();
+                                $('.progress-container').hide();
+                                $('#formProgress').css('width', '0%').attr('aria-valuenow', 0);
+                                $('#progressText').text('0% compelete');
+                            }, 2000);
+                        }
+                    }, 100);
+                }
+
+                $(this).addClass('was-validated');
+            });
+
+            // Reset button functionality
+            $('#resetButton').click(function () {
+                $('#aaa').removeClass('was-validated')[0].reset();
+                $('.progress-container').hide();
+                $('#formProgress').css('width', '0%').attr('aria-valuenow', 0);
+                $('#progressText').text('0% compelete');
+            });
+
+            // Real-time form validation
+            $('input, select').on('input change', function () {
+                var input = $(this);
+
+                if (input[0].checkValidity()) {
+                    input.addClass('is-valid').removeClass('is-invalid');
+                } else {
+                    input.addClass('is-invalid').removeClass('is-valid');
+                }
+
+                // Calculate form completion percentage
+                var totalFields = $('input, select').not('[type="checkbox"]').length;
+                var completedFields = $('input.is-valid, select.is-valid').not('[type="checkbox"]').length;
+                var completionPercentage = Math.round((completedFields / totalFields) * 100);
+
+                $('#formProgress').css('width', completionPercentage + '%').attr('aria-valuenow', completionPercentage);
+                $('#progressText').text(completionPercentage + '% compelete');
+            });
+        });
+    </script>
+</body>
+
+</html>

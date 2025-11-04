@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Writer Dashboard</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      background: #f9fafb;
+      color: #374151;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: #fff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .sidebar h1 {
+      color: #2563eb;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar h1 img {
+      width: 28px;
+      height: 28px;
+    }
+
+    .sidebar nav a {
+      display: block;
+      margin-bottom: 15px;
+      color: #374151;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      color: #2563eb;
+    }
+
+    .btn-red {
+      background: #812727;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      color: #fff;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-red:hover {
+      background: red;
+      transform: scale(1.05);
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 3%;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .header h2 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #6b7280;
+    }
+
+    .user-pic {
+      width: 40px;
+      height: 40px;
+      background: #d1d5db;
+      border-radius: 50%;
+    }
+
+    .a,
+    .aa {
+      border-radius: 6px;
+      padding: 10px;
+      transition: 0.3s;
+    }
+
+    .a:hover,
+    .aa:hover {
+      transform: scale(1.1);
+      background-color: #141416;
+      color: #fff;
+    }
+
+    /* Stats section */
+    .stats-container {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      flex: 1;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2563eb;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    /* Cards */
+    .cards-container {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .dashboard-card {
+      width: 18rem;
+      background: rgb(224, 221, 221);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .dashboard-card img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .card-link {
+      display: inline-block;
+      border-radius: 50px;
+      padding: 8px 16px;
+      text-decoration: none;
+      background-color: crimson;
+      color: #fff;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .card-link:hover {
+      transform: scale(1.1);
+      background-color: black;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1050;
+    }
+
+    .modal-content {
+      border-radius: 12px;
+    }
+
+    .modal-header {
+      background-color: #2563eb;
+      color: white;
+      border-radius: 12px 12px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <h1>
+        <img src="image.png" alt="Logo"> Klara Echo
+      </h1>
+      <nav>
+        <a href="#" class="nav-link active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-pen"></i> Generate Article</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-file-lines"></i> My Articles</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+      </nav>
+    </div>
+    <button class="btn-red" id="logoutBtn">Logout</button>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="header">
+      <h2>Dashboard</h2>
+      <div class="user-info">
+        <a href="login.html" class="a"><i class="fa-solid fa-right-to-bracket"></i> Log in</a>
+        <a href="signup.html" class="aa"><i class="fa-solid fa-user-plus"></i> Sign up</a>
+        <span>Hi, User</span>
+        <div class="user-pic"></div>
+      </div>
+    </div>
+
+   
+
+    <!-- Cards -->
+    <div class="cards-container">
+      <div class="dashboard-card">
+        <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8" alt="Generate articles">
+        <h5 class="card-title mt-2">🖋️ Generate Articles</h5>
+        <p class="card-text">Write a topic and get an AI-written article</p>
+        <a href="#" class="card-link" id="generateArticleBtn">Start</a>
+      </div>
+
+      <div class="dashboard-card">
+        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570" alt="My articles">
+        <h5 class="card-title mt-2">📖 My Articles</h5>
+        <p class="card-text">View and edit your saved articles</p>
+        <a href="#" class="card-link" id="viewArticlesBtn">View Articles</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast-container">
+    <div id="toastSuccess" class="toast text-white bg-success" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessageSuccess">Operation completed successfully!</div>
+        <button type="button" class="btn-close btn-close-white m-auto me-2" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+    <div id="toastError" class="toast text-white bg-danger" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessageError">Something went wrong!</div>
+        <button type="button" class="btn-close btn-close-white m-auto me-2" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="generateArticleModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Generate New Article</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <label for="articleTopic" class="form-label">Article Topic</label>
+          <input type="text" class="form-control mb-3" id="articleTopic" placeholder="Enter article topic">
+
+          <label for="articleLength" class="form-label">Article Length</label>
+          <select class="form-select mb-3" id="articleLength">
+            <option value="short">Short (300 words)</option>
+            <option value="medium" selected>Medium (600 words)</option>
+            <option value="long">Long (1000 words)</option>
+          </select>
+
+          <label for="writingStyle" class="form-label">Writing Style</label>
+          <select class="form-select" id="writingStyle">
+            <option value="formal">Formal</option>
+            <option value="informal" selected>Informal</option>
+            <option value="professional">Professional</option>
+            <option value="creative">Creative</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" id="generateArticleModalBtn">Generate Article</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(function () {
+      const toastSuccess = new bootstrap.Toast(document.getElementById('toastSuccess'));
+      const toastError = new bootstrap.Toast(document.getElementById('toastError'));
+      const modal = new bootstrap.Modal(document.getElementById('generateArticleModal'));
+
+      function showToast(message, type = "success") {
+        if (type === "success") {
+          $('#toastMessageSuccess').text(message);
+          toastSuccess.show();
+        } else {
+          $('#toastMessageError').text(message);
+          toastError.show();
+        }
+      }
+
+      $('#generateArticleBtn').click(e => {
+        e.preventDefault();
+        modal.show();
+      });
+
+      $('#generateArticleModalBtn').click(function () {
+        const topic = $('#articleTopic').val();
+        if (!topic) return showToast("Please enter a topic", "error");
+
+        $(this).prop("disabled", true).html(`<span class="spinner-border spinner-border-sm"></span> Generating...`);
+
+        setTimeout(() => {
+          modal.hide();
+          showToast(`Article generated successfully: "${topic}"`);
+          $('#articleTopic').val('');
+          $('#generateArticleModalBtn').prop("disabled", false).text("Generate Article");
+        }, 2000);
+      });
+
+      $('#viewArticlesBtn').click(e => {
+        e.preventDefault();
+        showToast("Loading your articles...");
+        setTimeout(() => showToast("Articles loaded successfully"), 1500);
+      });
+
+      $('#logoutBtn').click(() => {
+        if (confirm("Are you sure you want to logout?")) {
+          showToast("You have been logged out successfully");
+        }
+      });
+
+      // Random user name
+      const names = ["Alex", "Sam", "Taylor", "Jordan", "Casey", "Morgan"];
+      $(".user-info span").text(`Hi, ${names[Math.floor(Math.random() * names.length)]}`);
+
+      // Update articles count every 10s
+      setInterval(() => {
+        $(".stat-number").first().text(Math.floor(Math.random() * 5) + 10);
+      }, 10000);
+    });
+  </script>
+</body>
+</html>
